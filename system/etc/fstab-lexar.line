@@ -1,0 +1,1 @@
+UUID=<your-partition-uuid>  /var/mnt/lexar  ext4  defaults,noatime,nofail,x-systemd.device-timeout=10s  0 2

@@ -1,0 +1,2 @@
+# Kernel arguments added on this BC-250 (rpm-ostree kargs --append=...)
+bluetooth.disable_ertm=1 zswap.enabled=0 mitigations=off ttm.pages_limit=4194304 ttm.page_pool_size=4194304

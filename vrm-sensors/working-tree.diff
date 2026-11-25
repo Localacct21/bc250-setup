@@ -1,0 +1,64 @@
+diff --git a/nct6687_smbus.c b/nct6687_smbus.c
+index 8905bc1..579b05b 100644
+--- a/nct6687_smbus.c
++++ b/nct6687_smbus.c
+@@ -62,6 +62,17 @@
+ 
+ static DEFINE_MUTEX(nct6687_smbus_lock);
+ static u16 nct6687_ec_base = NCT6687_EC_BASE_DEFAULT;
++static bool nct6687_ec_region_held;
++
++/*
++ * nct6687d builds before upstream commit ec29441 ("Reserve EC Port 1
++ * correctly") reserve EC port 0 while actually using port 1, which makes our
++ * request_region() on port 0 fail even though nothing uses it.
++ */
++static bool shared_ec_port0;
++module_param(shared_ec_port0, bool, 0444);
++MODULE_PARM_DESC(shared_ec_port0,
++		 "Use EC port 0 even if its I/O range is already reserved (for nct6687d builds before ec29441)");
+ 
+ static inline void nct6687_ec_write(u8 page, u8 index, u8 val)
+ {
+@@ -233,7 +244,12 @@ int nct6687_smbus_init(struct i2c_adapter **adapter_out)
+ 	nct6687_ec_base = base;
+ 
+ 	/* Reserve EC Port 0 (base to base+3) */
+-	if (!request_region(nct6687_ec_base, NCT6687_EC_PORT_LEN, "nct6687_smbus")) {
++	if (request_region(nct6687_ec_base, NCT6687_EC_PORT_LEN, "nct6687_smbus")) {
++		nct6687_ec_region_held = true;
++	} else if (shared_ec_port0) {
++		pr_warn("nct6687_smbus: EC port 0x%04x already reserved, using it anyway (shared_ec_port0=1)\n",
++			nct6687_ec_base);
++	} else {
+ 		pr_err("nct6687_smbus: failed to request EC port 0x%04x\n", nct6687_ec_base);
+ 		return -EBUSY;
+ 	}
+@@ -244,7 +260,8 @@ int nct6687_smbus_init(struct i2c_adapter **adapter_out)
+ 
+ 	adapter = kzalloc(sizeof(*adapter), GFP_KERNEL);
+ 	if (!adapter) {
+-		release_region(nct6687_ec_base, NCT6687_EC_PORT_LEN);
++		if (nct6687_ec_region_held)
++			release_region(nct6687_ec_base, NCT6687_EC_PORT_LEN);
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -258,7 +275,8 @@ int nct6687_smbus_init(struct i2c_adapter **adapter_out)
+ 	if (ret) {
+ 		pr_err("nct6687_smbus: failed to add I2C adapter (%d)\n", ret);
+ 		kfree(adapter);
+-		release_region(nct6687_ec_base, NCT6687_EC_PORT_LEN);
++		if (nct6687_ec_region_held)
++			release_region(nct6687_ec_base, NCT6687_EC_PORT_LEN);
+ 		return ret;
+ 	}
+ 
+@@ -275,5 +293,6 @@ void nct6687_smbus_exit(struct i2c_adapter *adapter)
+ 		kfree(adapter);
+ 	}
+ 
+-	release_region(nct6687_ec_base, NCT6687_EC_PORT_LEN);
++	if (nct6687_ec_region_held)
++		release_region(nct6687_ec_base, NCT6687_EC_PORT_LEN);
+ }

@@ -1,0 +1,51 @@
+2026-11-17 18:49:43 START tuning. Original boot OC: 3850 MHz scale -36 temp 90 (backup /etc/bc250-control-center/smu-oc.conf.before-tuning-20261117)
+2026-11-17 18:49:43 boot OC service disabled; live set to stock 3500/0
+2026-11-17 18:51:01 shader-stress 60s: runs=2 abnormal_exits=0 peakTemp=68C peakMHz=3493
+2026-11-17 18:56:35 shader-stress 300s: runs=8 abnormal_exits=0 peakTemp=78C peakMHz=3497
+2026-11-17 18:56:44 running bc250 detect vid<=1250 temp<=85
+2026-11-17 18:57:21 TESTING 3700 MHz scale 0 (~1287 mV est) for 300s — if the log ends here, this froze
+2026-11-17 19:02:27 shader-stress 300s: runs=8 abnormal_exits=0 peakTemp=86C peakMHz=3696
+2026-11-17 19:02:27 PASSED 3700 MHz scale 0 (~1287 mV)
+2026-11-17 19:02:39 TESTING 3700 MHz scale -8 (~1239 mV est) for 300s — if the log ends here, this froze
+2026-11-17 19:07:45 shader-stress 300s: runs=8 abnormal_exits=0 peakTemp=85C peakMHz=3697 avgMHz=3464
+2026-11-17 19:07:45 PASSED 3700 MHz scale -8 (~1239 mV)
+2026-11-17 19:07:55 TESTING 3500 MHz scale 0 (~1158 mV est) for 180s — if the log ends here, this froze
+2026-11-17 19:11:00 shader-stress 180s: runs=4 abnormal_exits=0 peakTemp=82C peakMHz=3498 avgMHz=3356
+2026-11-17 19:11:00 PASSED 3500 MHz scale 0 (~1158 mV)
+2026-11-17 19:11:01 TESTING 3700 MHz scale -8 (~1239 mV est) for 240s — if the log ends here, this froze
+2026-11-17 19:15:07 shader-stress 240s: runs=6 abnormal_exits=0 peakTemp=86C peakMHz=3694 avgMHz=3543
+2026-11-17 19:15:07 PASSED 3700 MHz scale -8 (~1239 mV)
+2026-11-17 19:15:12 TESTING 3800 MHz scale -14 (~1270 mV est) for 240s — if the log ends here, this froze
+2026-11-17 19:19:17 shader-stress 240s: runs=6 abnormal_exits=0 peakTemp=89C peakMHz=3797 avgMHz=3575
+2026-11-17 19:19:17 PASSED 3800 MHz scale -14 (~1270 mV)
+2026-11-17 19:19:23 TESTING 3800 MHz scale -20 (~1231 mV est) for 240s — if the log ends here, this froze
+2026-11-17 19:23:28 shader-stress 240s: runs=6 abnormal_exits=0 peakTemp=86C peakMHz=3802 avgMHz=3575
+2026-11-17 19:23:28 PASSED 3800 MHz scale -20 (~1231 mV)
+2026-11-17 19:23:33 TESTING 3900 MHz scale -26 (~1260 mV est) for 240s — if the log ends here, this froze
+2026-11-17 19:27:35 shader-stress 240s: runs=6 abnormal_exits=0 peakTemp=88C peakMHz=3902 avgMHz=3655
+2026-11-17 19:27:35 PASSED 3900 MHz scale -26 (~1260 mV)
+2026-11-17 19:27:42 TESTING 4000 MHz scale -33 (~1283 mV est) for 240s — if the log ends here, this froze
+2026-11-17 19:40:54 RESULT: 4000/-33 FROZE (power-cycled, booted stock). Validating 3900/-24 with margin.
+2026-11-17 19:40:54 TESTING 3900 MHz scale -24 (~1274 mV est) for 900s — if the log ends here, this froze
+2026-11-17 19:46:46 ABORTED (not a pass): 3900/-24 run stopped after ~6 min — test only used 12 of 16 threads (core unlock active). Re-testing with all 16.
+2026-11-17 19:47:05 TESTING 3900 MHz scale -24 (~1274 mV est) for 900s — if the log ends here, this froze
+2026-11-17 20:02:10 shader-stress 900s: runs=23 abnormal_exits=0 peakTemp=91C peakMHz=3904 avgMHz=3713
+2026-11-17 20:02:10 PASSED 3900 MHz scale -24 (~1274 mV)
+2026-11-17 20:02:58 COMBINED CPU+GPU test at 3900/-24, fans 100%
+2026-11-17 20:02:59 TESTING 3900 MHz scale -24 (~1274 mV est) for 600s — if the log ends here, this froze
+2026-11-17 20:13:04 shader-stress 600s: runs=14 abnormal_exits=0 peakTemp=95C peakMHz=3905 avgMHz=3501
+2026-11-17 20:13:04 PASSED 3900 MHz scale -24 (~1274 mV)
+2026-11-17 20:13:04 gpu-load: runs=66 failures=0
+2026-11-17 20:13:17 NOTE combined CPU+GPU @3900/-24 throttles to avg 3501 MHz, peak 95C even with fans 100%
+2026-11-17 20:13:17 TESTING 3950 MHz scale -28 (~1282 mV est) for 900s — if the log ends here, this froze
+2026-11-17 20:28:22 shader-stress 900s: runs=23 abnormal_exits=0 peakTemp=90C peakMHz=3954 avgMHz=3774
+2026-11-17 20:28:22 PASSED 3950 MHz scale -28 (~1282 mV)
+2026-11-17 20:28:30 TESTING 4000 MHz scale -31 (~1298 mV est) for 900s — if the log ends here, this froze
+2026-11-17 20:43:34 shader-stress 900s: runs=23 abnormal_exits=0 peakTemp=89C peakMHz=4007 avgMHz=3800
+2026-11-17 20:43:34 PASSED 4000 MHz scale -31 (~1298 mV)
+2026-11-17 20:43:50 FINAL CANDIDATE 4000/-29 (+2 scale margin over passing -31; -33 froze). Combined CPU+GPU 10 min.
+2026-11-17 20:43:50 TESTING 4000 MHz scale -29 (~1312 mV est) for 600s — if the log ends here, this froze
+2026-11-17 20:53:53 gpu-load: runs=66 failures=0
+2026-11-17 20:53:56 shader-stress 600s: runs=14 abnormal_exits=0 peakTemp=95C peakMHz=3999 avgMHz=3593
+2026-11-17 20:53:56 PASSED 4000 MHz scale -29 (~1312 mV)
+2026-11-17 20:57:35 FINAL: installed boot OC 4000/-29/90; fans 100%; ttm 12GB karg staged

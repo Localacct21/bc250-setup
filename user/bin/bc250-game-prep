@@ -1,0 +1,15 @@
+#!/bin/sh
+# Steam launch prefix: frees the shared 16 GB memory before a game starts by
+# unloading any Ollama models (they reload on the next AI request), then runs the game.
+# Never blocks or fails the launch: every step is time-limited and errors are ignored.
+OLLAMA=${OLLAMA_URL:-http://127.0.0.1:11434}
+if command -v curl >/dev/null 2>&1; then
+    models=$(curl -s -m 2 "$OLLAMA/api/ps" 2>/dev/null | python3 -c 'import sys,json
+try:
+    [print(m["name"]) for m in json.load(sys.stdin).get("models",[])]
+except Exception: pass' 2>/dev/null)
+    for m in $models; do
+        curl -s -m 5 "$OLLAMA/api/generate" -d "{\"model\":\"$m\",\"keep_alive\":0}" >/dev/null 2>&1
+    done
+fi
+exec "$@"

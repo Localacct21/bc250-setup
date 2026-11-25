@@ -1,0 +1,11 @@
+# Managed by BC250 Control Center
+[Unit]
+Description=BC250 Control Center disk swap fallback
+Before=swap.target
+
+[Swap]
+What=/var/swap/bc250-zswap.swap
+Options=pri=-2
+
+[Install]
+WantedBy=swap.target

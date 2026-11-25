@@ -1,0 +1,13 @@
+[Unit]
+Description=Restore the last BC250 fan PWM duty at boot
+After=nct6687-load.service
+Requires=nct6687-load.service
+ConditionPathExists=/var/lib/bc250-control-center/fan-last-applied.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/bc250-control-center/bc250-fan-pwm-helper --restore-boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

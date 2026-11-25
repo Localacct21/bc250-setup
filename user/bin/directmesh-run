@@ -1,0 +1,3 @@
+#!/bin/sh
+# Run a program with the DirectMesh driver: directmesh-run <program> [arguments]
+VK_DRIVER_FILES="/home/Russ/.local/share/directmesh/share/vulkan/icd.d/radeon_icd.x86_64.json" exec "$@"

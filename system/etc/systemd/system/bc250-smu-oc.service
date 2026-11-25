@@ -1,0 +1,10 @@
+[Unit]
+Description=AMD BC-250 CPU Overclock
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/bc250-control-center/bc250-cpu-smu-helper apply-config /etc/bc250-smu-oc.conf
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,68 @@
+#!/bin/bash
+# BC-250 VRM readings for MangoHud's exec= option (driver: github.com/Hexxeh/bc250-vrm-dkms).
+# Usage: bc250-vrm-hud cpu|gpu [w|mv|temp]     power / voltage / VRM temperature of that rail
+#        bc250-vrm-hud vin                     12 V board input
+# Without a field it prints the whole rail, e.g. "13.8W 794mV 34°C".
+#
+# MangoHud 0.8.4 sends each exec command to one shell, waits a fixed 50 ms and shows
+# whatever output has arrived (a late answer shows up blank or in the next cell).
+# Reading the VRM over I2C takes ~70 ms, so this script never reads it in the
+# foreground: it prints the cached value at once (shell builtins only) and, when the
+# cache is older than 2 s, refreshes it in the background.
+
+rail=${1:-}
+field=${2:-}
+case $rail in
+    cpu) i=1 ;;
+    gpu) i=2 ;;
+    vin) i=0 ;;
+    *) echo "usage: bc250-vrm-hud cpu|gpu [w|mv|temp] | vin" >&2; exit 1 ;;
+esac
+
+cache=${XDG_RUNTIME_DIR:-/tmp}/bc250-vrm-hud.$rail
+lock=$cache.lock
+
+refresh() {
+    local d n h= p v t w10 a=n/a b= c=
+    for d in /sys/class/hwmon/hwmon*; do
+        read -r n < "$d/name" 2>/dev/null
+        if [ "$n" = bc250_vrm ]; then h=$d; break; fi
+    done
+    if [ -n "$h" ]; then
+        if [ "$i" = 0 ]; then
+            if read -r v < "$h/in0_input"; then
+                printf -v a '%d.%02dV' $((v / 1000)) $((v % 1000 / 10))
+            fi
+        elif read -r p < "$h/power${i}_input" && read -r v < "$h/in${i}_input" \
+             && read -r t < "$h/temp${i}_input"; then
+            w10=$((p / 100000))   # tenths of a watt (hwmon reports microwatts)
+            printf -v a '%d.%dW' $((w10 / 10)) $((w10 % 10))
+            b=${v}mV
+            c=$((t / 1000))°C
+        fi
+    fi 2>/dev/null
+    printf -v now '%(%s)T' -1
+    printf '%s %s %s %s\n' "$now" "$a" "$b" "$c" > "$cache.$BASHPID" && mv -f "$cache.$BASHPID" "$cache"
+}
+
+printf -v now '%(%s)T' -1
+ts=0 a= b= c=
+[ -r "$cache" ] && read -r ts a b c < "$cache"
+
+if [ -z "$a" ] || (( now - ts >= 2 )); then
+    # one background refresh at a time; a lock older than 5 s is treated as dead
+    lt=0
+    [ -r "$lock" ] && read -r lt < "$lock"
+    if (( now - ${lt:-0} >= 5 )); then
+        echo "$now" > "$lock"
+        ( refresh; rm -f "$lock" ) </dev/null >/dev/null 2>&1 &
+    fi
+fi
+
+[ -n "$a" ] || a=...
+case $field in
+    w)    echo "$a" ;;
+    mv)   echo "${b:-...}" ;;
+    temp) echo "${c:-...}" ;;
+    *)    echo "$a${b:+ $b}${c:+ $c}" ;;
+esac

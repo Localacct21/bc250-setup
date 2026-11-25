@@ -1,0 +1,11 @@
+#!/bin/bash
+# ai-transcribe <audio-file> [more files...]
+# Speech-to-text with Whisper large-v3-turbo on the BC250 GPU.
+# Writes a .txt and .srt (subtitles) next to each input file.
+set -u
+[ $# -ge 1 ] || { echo "Usage: ai-transcribe file.wav|mp3|flac|ogg ..."; exit 1; }
+M="$HOME/AI/models/Audio/ggml-large-v3-turbo.bin"
+[ -f "$M" ] || M=/mnt/ai_drive/AI_Models/Audio/ggml-large-v3-turbo.bin
+for f in "$@"; do
+  "$HOME/.local/bin/whisper-cli" -m "$M" -f "$f" -l auto -otxt -osrt -of "${f%.*}" -np
+done

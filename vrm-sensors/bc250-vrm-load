@@ -1,0 +1,44 @@
+#!/bin/bash
+# Load the BC-250 VRM hwmon driver (github.com/Hexxeh/bc250-vrm-dkms).
+# Bazzite stand-in for DKMS: /usr is read-only, so the module lives in
+# /usr/local/lib/bc250-vrm/<kernel>/ and is rebuilt here after a kernel update.
+set -euo pipefail
+
+K=$(uname -r)
+SRC=/usr/local/src/bc250-vrm
+OUT=/usr/local/lib/bc250-vrm/$K
+KO=$OUT/bc250_vrm.ko
+
+if lsmod | grep -q '^bc250_vrm '; then
+    echo "bc250_vrm already loaded"
+    exit 0
+fi
+
+if [ ! -f "$KO" ]; then
+    if [ ! -d "/lib/modules/$K/build" ]; then
+        echo "bc250_vrm: no kernel headers for $K, cannot rebuild" >&2
+        exit 1
+    fi
+    echo "bc250_vrm: building for kernel $K"
+    B=$(mktemp -d)
+    trap 'rm -rf "$B"' EXIT
+    cp -a "$SRC"/. "$B"/
+    make -C "/lib/modules/$K/build" M="$B" modules
+    install -Dm644 "$B/bc250_vrm.ko" "$KO"
+fi
+
+# SELinux only lets the kernel load files labeled modules_object_t
+# (rule added with: semanage fcontext -a -t modules_object_t '/usr/local/lib/bc250-vrm(/.*)?')
+restorecon -R /usr/local/lib/bc250-vrm 2>/dev/null || true
+
+# Bazzite's kmod-nct6687d builds before 2026-10-18 (upstream ec29441) reserve
+# EC port 0 while using port 1; let bc250_vrm share port 0 only in that case.
+PARAMS=()
+nct_ver=$(rpm -q --qf '%{VERSION}' kmod-nct6687d 2>/dev/null || true)
+nct_date=$(sed -nE 's/.*\^([0-9]{8})git.*/\1/p' <<<"$nct_ver")
+if [ -n "$nct_date" ] && [ "$nct_date" -lt 20261018 ]; then
+    PARAMS+=(shared_ec_port0=1)
+fi
+
+insmod "$KO" "${PARAMS[@]}"
+echo "bc250_vrm loaded for $K ${PARAMS[*]}"

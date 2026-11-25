@@ -1,0 +1,10 @@
+2026-11-22 18:06:57 ===== SOAK START candidates=[4000:-29] dur=7200s
+2026-11-22 18:06:57 --- CU status
+  CPU        : 16 threads present, 16 online; unlocked 8c/16t
+  CUs active & routed  : 40/40
+2026-11-22 18:06:58 --- online CPUs: 0-15
+2026-11-22 18:06:58 --- cooldown before 4000/-29
+Probing SMU Communication... Test Message OK
+Applying 4000 MHz @ Scale -29, 90°C
+2026-11-22 18:07:22 TESTING 4000 MHz scale -29 for 7200s (SOAK: 8 verify + 8 stress + GPU) — if the log ends here, this froze
+2026-11-22 19:13:20 STOPPED by user request after 65 min clean: 0 errors / 1701 verify iters, 852 GPU ok / 0 fail; avg 3620 MHz, Tctl 91.0 avg

@@ -1,0 +1,16 @@
+#!/bin/bash
+# ai-image "prompt" [width] [height] [seed]
+# Generates an image with FLUX.1 Schnell on the BC250 GPU. Saves to ~/AI/outputs.
+set -u
+[ $# -ge 1 ] || { echo 'Usage: ai-image "a prompt" [width=768] [height=768] [seed=random]'; exit 1; }
+P="$1"; W="${2:-768}"; H="${3:-768}"; SEED="${4:--1}"
+S="$HOME/AI/models/flux-support"
+M="$HOME/AI/models/ImageGen/flux1-schnell-Q4_K_S.gguf"
+[ -f "$M" ] || M=/mnt/ai_drive/AI_Models/ImageGen/flux1-schnell-Q4_K_S.gguf
+mkdir -p "$HOME/AI/outputs"
+OUT="$HOME/AI/outputs/flux_$(date +%Y%m%d_%H%M%S).png"
+"$HOME/.local/bin/sd-cli" --diffusion-model "$M" --vae "$S/ae.safetensors" \
+  --clip_l "$S/clip_l-Q8_0.gguf" --t5xxl "$S/t5xxl-Q4_K.gguf" --clip-on-cpu \
+  -p "$P" --cfg-scale 1.0 --sampling-method euler --steps 4 -W "$W" -H "$H" -s "$SEED" \
+  --vae-tiling -o "$OUT" 2>&1 | grep -E '\[E\]|generate_image completed'
+[ -f "$OUT" ] && echo "Saved: $OUT" && (xdg-open "$OUT" >/dev/null 2>&1 &)

@@ -1,0 +1,20 @@
+[Unit]
+Description=Load nct6687 for BC250 fan PWM on Bazzite
+Documentation=https://github.com/Fred78290/nct6687d
+After=local-fs.target systemd-udevd.service systemd-modules-load.service
+Wants=systemd-udevd.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RuntimeDirectory=bc250-control-center
+RuntimeDirectoryMode=0755
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/local/sbin/bc250-load-nct6687
+TimeoutStartSec=180
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

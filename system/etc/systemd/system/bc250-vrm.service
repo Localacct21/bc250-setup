@@ -1,0 +1,14 @@
+[Unit]
+Description=BC-250 VRM sensors (bc250_vrm hwmon driver)
+Documentation=https://github.com/Hexxeh/bc250-vrm-dkms
+After=local-fs.target systemd-modules-load.service nct6687-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bc250-vrm-load
+ExecStop=-/usr/sbin/rmmod bc250_vrm
+RemainAfterExit=yes
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

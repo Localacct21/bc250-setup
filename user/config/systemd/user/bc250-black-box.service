@@ -1,0 +1,12 @@
+# Managed by BC250 Control Center
+[Unit]
+Description=BC250 Control Center black box (GPU log kept for the next report)
+
+[Service]
+ExecStart=/usr/bin/python3 -m bc250cc.infrastructure.blackbox
+Environment="PYTHONPATH=/usr/share/bc250-control-center/src"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

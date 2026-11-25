@@ -1,0 +1,24 @@
+#!/bin/bash
+# ai-chat [model-name-part] [port]
+# Starts llama.cpp's chat server (web UI + OpenAI-compatible API) on the BC250 GPU
+# using a GGUF model from the Pi's ai_drive (or ~/AI/models). Ctrl+C to stop.
+#   ai-chat              -> Qwen2.5-7B-Instruct
+#   ai-chat llama-3.1    -> Meta-Llama-3.1-8B-Instruct
+#   ai-chat vision       -> MiniCPM-V 2.6 (send images in the web UI)
+#   ai-chat list         -> show available models
+set -u
+Q="${1:-Qwen2.5-7B-Instruct-Q4}"; PORT="${2:-8080}"
+DIRS=(/mnt/ai_drive/AI_Models "$HOME/AI/models")
+mapfile -t ALL < <(find "${DIRS[@]}" -name '*.gguf' ! -name 'mmproj*' ! -path '*ImageGen*' ! -path '*flux-support*' ! -path '*/.cache/*' 2>/dev/null | sort)
+if [ "$Q" = list ]; then printf '%s\n' "${ALL[@]##*/}"; exit 0; fi
+EXTRA=()
+if [ "$Q" = vision ]; then
+  M=/mnt/ai_drive/AI_Models/Vision/ggml-model-Q4_K_M.gguf
+  EXTRA=(--mmproj /mnt/ai_drive/AI_Models/Vision/mmproj-model-f16.gguf)
+else
+  M=$(printf '%s\n' "${ALL[@]}" | grep -i -F -- "$Q" | head -1)
+fi
+[ -n "${M:-}" ] && [ -f "$M" ] || { echo "No model matching '$Q'. Try: ai-chat list"; exit 1; }
+echo "Model: $M"
+echo "Open http://localhost:$PORT in a browser (first load over Wi-Fi can take a few minutes)."
+exec "$HOME/.local/bin/llama-server" -m "$M" "${EXTRA[@]}" -ngl 99 -c 8192 --host 127.0.0.1 --port "$PORT" --jinja
