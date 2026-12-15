@@ -67,5 +67,5 @@ VRM-measured Vcore under all-core load: 1.21–1.27 V, about 53 W.
 ## Use these scripts carefully
 
 - Run as root: `sudo CANDIDATES="4000:-29" DUR=600 ./bc250-oc-ab.sh`
-- They contain my username/paths (`/var/home/Russ`); edit `U=` first.
+- They use the home folder of the user who ran `sudo`.
 - **Freezing is the expected way a candidate fails.** Save your work first. Every log line is `sync`ed, so the last line shows what froze.

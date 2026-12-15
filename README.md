@@ -4,7 +4,14 @@ Everything I've done to my **AMD BC-250** (Cyan Skillfish / GFX1013, the PS5-der
 
 Main community reference: [elektricM/amd-bc250-docs](https://github.com/elektricM/amd-bc250-docs).
 
-> ⚠️ These are copies of **my** machine's files. Overclock values, CU masks and voltages are specific to my board, and scripts contain my paths (`/var/home/Russ`). Read anything before you run it, and find your own OC numbers.
+## What this shows
+
+- **Hardware bring-up:** unlocking CPU cores and GPU compute units on undocumented hardware, with A/B and soak test logs for every overclock step
+- **Linux administration:** rpm-ostree kernel arguments, systemd units, zram and swap tuning, SELinux fixes
+- **Drivers:** building and loading a VRM sensor kernel module (DKMS) on a read-only OS
+- **Documentation:** a full troubleshooting log and a rebuild-from-scratch guide
+
+> ⚠️ These are copies of **my** machine's files. Overclock values, CU masks and voltages are specific to my board, and scripts assume my Bazzite home-folder layout. Read anything before you run it, and find your own OC numbers.
 
 ## At a glance
 

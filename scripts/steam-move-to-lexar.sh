@@ -2,9 +2,9 @@
 # Move Steam games (not Proton/runtimes) from the main library to the Lexar library.
 # Per game: copy with rsync, verify (dry-run shows no diffs + same byte count), then delete source.
 set -u
-SRC=/var/home/Russ/.local/share/Steam/steamapps
+SRC=$HOME/.local/share/Steam/steamapps
 DST=/var/mnt/lexar/SteamLibrary/steamapps
-LOG=/var/home/Russ/steam-move-to-lexar.log
+LOG=$HOME/steam-move-to-lexar.log
 GAMES="945360 379720 286690 597820 1486630 1324780 108600 1144200 1245620 365590 292030 730 460930 236390 2221490"
 
 log(){ echo "$(date '+%F %T') $*" | tee -a "$LOG"; }

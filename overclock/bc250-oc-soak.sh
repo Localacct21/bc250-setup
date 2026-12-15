@@ -4,7 +4,7 @@
 # Ends by re-applying the boot config (/etc/bc250-smu-oc.conf). Log: ~/bc250-oc-ab.log
 set -u
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
-U=Russ; H=/var/home/$U
+U=${SUDO_USER:?run with sudo}; H=$(getent passwd "$U" | cut -d: -f6)
 LOG=$H/bc250-oc-soak.log
 APPLY="python3 $H/.local/lib/python3.14/site-packages/bc250_apply.py"
 DUR=${DUR:-1800}

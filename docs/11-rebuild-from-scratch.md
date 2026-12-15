@@ -25,7 +25,4 @@ Read the community [quick start](https://github.com/elektricM/amd-bc250-docs/blo
 
 ## Paths to change
 
-Scripts here contain my username and paths. Search and replace before using:
-```bash
-grep -rn '/var/home/Russ\|U=Russ' .
-```
+Scripts use your own home folder (`$HOME`, or the home of the user who ran `sudo`). Check the Lexar mount point, the SSD serial and any UUIDs before using them.

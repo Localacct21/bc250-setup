@@ -3,7 +3,7 @@
 app entries whose manifests now live on the Lexar. Run only while Steam is closed."""
 import os, re, glob
 
-STEAM = "/var/home/Russ/.local/share/Steam"
+STEAM = os.path.expanduser("~/.local/share/Steam")
 LEX = "/var/mnt/lexar/SteamLibrary"
 FILES = [f"{STEAM}/steamapps/libraryfolders.vdf", f"{STEAM}/config/libraryfolders.vdf"]
 

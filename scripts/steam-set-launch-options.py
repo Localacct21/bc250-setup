@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Set Steam launch options per app in localconfig.vdf. Run only while Steam is closed.
 Backs up the file first. Usage: steam-set-launch-options.py <localconfig.vdf>"""
-import re, sys, shutil, time
+import os, re, sys, shutil, time
 
-PREP = "/var/home/Russ/.local/bin/bc250-game-prep"
+PREP = os.path.expanduser("~/.local/bin/bc250-game-prep")
 OPTI = 'WINEDLLOVERRIDES=\\"dxgi=n,b\\"'   # escaped as Steam stores it
 OPTIONS = {
     "945360":  f"{PREP} %command%",                                   # Among Us

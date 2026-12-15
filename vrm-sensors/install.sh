@@ -3,7 +3,8 @@
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=/var/home/Russ/src/bc250-vrm-dkms
+U=${SUDO_USER:?run with sudo}; H=$(getent passwd "$U" | cut -d: -f6)
+REPO=$H/src/bc250-vrm-dkms
 K=$(uname -r)
 
 install -d /usr/local/src/bc250-vrm
