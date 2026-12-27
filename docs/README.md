@@ -11,4 +11,5 @@
 9. [Local AI](09-ai-local-llms.md): Ollama, llama.cpp, FLUX, Whisper on Vulkan
 10. [Troubleshooting log](10-troubleshooting.md): problems I hit and the fixes
 11. [Rebuild from scratch](11-rebuild-from-scratch.md): step-by-step order
+12. [Inference engines](12-inference-engines.md): PreonStar, q36, llama.cpp-bc250 and Moraine, startup checks and published speeds (credit hojnikb)
 - [Timeline](timeline.md)
