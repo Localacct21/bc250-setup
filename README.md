@@ -61,6 +61,7 @@ Start at **[docs/](docs/README.md)**:
 9. [Local AI](docs/09-ai-local-llms.md)
 10. [Troubleshooting log](docs/10-troubleshooting.md)
 11. [Rebuild from scratch](docs/11-rebuild-from-scratch.md)
+12. [Inference engines survey](docs/12-inference-engines.md): PreonStar, q36, llama.cpp-bc250 and Moraine, not benchmarked (credit [hojnikb](https://github.com/hojnikb))
 - [Timeline](docs/timeline.md)
 
 ## Repository layout
